@@ -1,48 +1,44 @@
-# AdvProg2-4
-ChatApp for Android
+# AdvProg2-4: ChatApp for Android
 
-### Chat Application for Android
+Final part of the ChatApp series for Advanced Programming 2 (Bar-Ilan University, 2023). A native Android client in Java that talks to the same Node.js server as the web client, so web and mobile users can chat with each other.
 
-An implemenation of a chat application, connecting to SWAGGER DB, written in Java.
+![ChatApp on Android](https://github.com/GLPRL/AdvProg2-4/assets/116657293/a596ddb8-7148-494b-9e3d-e47b3dd4ea0d)
 
-The app is composed of 5 intents/screens:
-1) Login Page
-2) Settings: Change theme (dark/light modes) and connection settings.
-   
-   <sub>Note that a correct address must begin with "http://", it will be checked.</sub> 
-4) Registration Page
-5) Chats Page - Displaying your chats with other users
-6) Chat Page - Your messages with a contact.
+## Features
 
-We implementated a local DB using Dao and Room, to minimize the requests to the DB server.
+- Login, registration, contact list and chat screens
+- Settings screen: light or dark theme, and the server address
+- Local cache with Room, to cut requests to the server
+- Push notifications for new messages through Firebase Cloud Messaging
+- REST calls with Retrofit
 
-When receiving new message from a contact, you'll also be notified of the new message, using Firebase.
+## Layout
 
-![image](https://github.com/GLPRL/AdvProg2-4/assets/116657293/a596ddb8-7148-494b-9e3d-e47b3dd4ea0d)
+- `app/`: the Android app (Activities, Room DAO, API clients)
+- `web/`: the web client and the Express/MongoDB server from [AdvProg2-3](https://github.com/GLPRL/AdvProg2-3), extended with Firebase notifications
 
+## Run
 
-## Run Instructions
-Clone the repository.
-Start the server by 
+1. Start the server (Node.js and a local MongoDB required):
 
-```
-cd web
-cd server
-node app.js
-```
-When opening the application, at the top left there is a settings button, in there enter the server address.
-Afterwards you can log in/register as you wish.
-If you're running the emulator on Android Studio, and the server is running on the same computer,
-then the server address in the emulator will be: http://10.0.2.2:5000
+   ```bash
+   cd web/server
+   npm install
+   node app.js
+   ```
 
-IMPORTANT : Do not upload profile pictures that have dimensions bigger than 4000x4000.
-            Upload images of type .jpeg or .png only.
+2. Open the project in Android Studio and run it on an emulator or a phone.
+3. In the app's settings, set the server address. From the Android emulator, the host machine is `http://10.0.2.2:5000`. The address must start with `http://`.
 
-For starting the application, start Android Studio. You can start the emulator in the program,
-or start in the phone.
+To build an APK, use **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 
-If you want an APK, then do the following: Build -> Build Bundle(s)/APK(s) > Build APK(s) .
-You can send the APK to your phone and run it.
+Profile pictures must be JPEG or PNG and at most 4000×4000.
 
+## The series
 
+1. [AdvProg2-1](https://github.com/GLPRL/AdvProg2-1): static UI
+2. [AdvProg2-2](https://github.com/GLPRL/AdvProg2-2): React client
+3. [AdvProg2-3](https://github.com/GLPRL/AdvProg2-3): server and client
+4. **AdvProg2-4**: Android client (this repo)
 
+Authors: Dekel Schreiber, Naor Gavrielov, Gal Pearl
